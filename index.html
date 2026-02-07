@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GutCare | Healthy Life</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+(function(){
+  emailjs.init("o8nJzjWu4SKNalO4b"); // ✅ Your Public Key
+})();
+</script>
+
+<style>
+:root{
+--primary:#22c55e;
+--secondary:#0ea5e9;
+--dark:#0f172a;
+--light:#f0fdf4;
+--white:#ffffff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f8fafc;
+color:var(--dark);
+}
+
+/* Header */
+header{
+background:linear-gradient(90deg,var(--primary),var(--secondary));
+padding:15px 30px;
+position:fixed;
+width:100%;
+top:0;
+z-index:1000;
+}
+
+.nav{
+max-width:1200px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:26px;
+font-weight:700;
+color:white;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+gap:25px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:500;
+}
+
+.menu-btn{
+display:none;
+font-size:26px;
+color:white;
+cursor:pointer;
+}
+
+/* Hero */
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.7)),
+url("https://images.unsplash.com/photo-1498837167922-ddd27525d352") center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+padding:20px;
+}
+
+.hero h1{
+font-size:48px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:18px;
+margin-bottom:25px;
+}
+
+.btn{
+background:var(--primary);
+color:white;
+padding:12px 28px;
+border-radius:25px;
+text-decoration:none;
+font-weight:600;
+display:inline-block;
+}
+
+/* Sections */
+section{
+padding:90px 20px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+.title{
+text-align:center;
+margin-bottom:50px;
+}
+
+.title h2{
+color:var(--primary);
+font-size:34px;
+}
+
+/* Benefits */
+.benefits{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.benefit-card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+text-align:center;
+font-size:18px;
+font-weight:500;
+}
+
+/* Products */
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.product-card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.product-card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.product-info{
+padding:20px;
+text-align:center;
+}
+
+/* Daily Plan */
+.plan{
+background:var(--light);
+border-radius:20px;
+padding:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+text-align:center;
+}
+
+.step{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+font-weight:500;
+}
+
+/* Footer */
+footer{
+background:#063b3d;
+color:white;
+padding:60px 20px 20px;
+}
+
+.footer-wrapper{
+max-width:1200px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+}
+
+.footer h3{
+color:#2ecc71;
+margin-bottom:15px;
+}
+
+.footer a{
+color:white;
+text-decoration:none;
+display:block;
+margin-bottom:8px;
+}
+
+.footer-bottom{
+text-align:center;
+margin-top:30px;
+padding-top:15px;
+border-top:1px solid rgba(255,255,255,0.2);
+font-size:14px;
+}
+
+/* Email form */
+.email-form{
+display:flex;
+margin-top:15px;
+}
+
+.email-form input{
+padding:12px 15px;
+border-radius:25px 0 0 25px;
+border:none;
+width:70%;
+}
+
+.email-form button{
+padding:12px 20px;
+border:none;
+border-radius:0 25px 25px 0;
+background:var(--primary);
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+#emailMessage{
+margin-top:10px;
+font-weight:500;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+<div class="logo">Nature Gut Care</div>
+<div class="menu-btn" id="menuBtn">☰</div>
+<nav>
+<ul id="menu">
+<li><a href="#home">Home</a></li>
+<li><a href="#benefits">Benefits</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#plan">Daily Plan</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div>
+<h1>Build Your Healthy Life</h1>
+<p>Natural Probiotics for Better Digestion & Energy</p>
+<a href="#products" class="btn">Explore Products</a>
+</div>
+</section>
+
+<section id="benefits">
+<div class="container">
+<div class="title">
+<h2>Why GutCare?</h2>
+<p>Health Starts From Inside</p>
+</div>
+<div class="benefits">
+<div class="benefit-card">💚 Improves Digestion</div>
+<div class="benefit-card">⚡ Boosts Energy</div>
+<div class="benefit-card">🛡️ Builds Immunity</div>
+<div class="benefit-card">😊 Reduces Stress</div>
+<div class="benefit-card">🌱 Natural Ingredients</div>
+<div class="benefit-card">💧 Hydration & Detox</div>
+<div class="benefit-card">🧠 Boosts Mental Clarity</div>
+<div class="benefit-card">❤️ Supports Heart Health</div>
+</div>
+</div>
+</section>
+
+<section id="products" style="background:#f0fdf4;">
+<div class="container">
+<div class="title">
+<h2>Our Products</h2>
+<p>Fresh & Natural</p>
+</div>
+<div class="products">
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836">
+<div class="product-info">
+<h3>Milk Kefir</h3>
+<p>₹120</p>
+<a href="#contact" class="btn">Buy Now</a>
+</div>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe">
+<div class="product-info">
+<h3>Fruit Kefir</h3>
+<p>₹140</p>
+<a href="#contact" class="btn">Buy Now</a>
+</div>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352">
+<div class="product-info">
+<h3>Organic Yogurt</h3>
+<p>₹100</p>
+<a href="#contact" class="btn">Buy Now</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="plan">
+<div class="container">
+<div class="title">
+<h2>Daily Health Plan</h2>
+<p>Simple Steps for a Better Life</p>
+</div>
+<div class="plan">
+<div class="step">🌅 Morning<br>Drink Kefir & Fresh Juice</div>
+<div class="step">🥗 Mid-Morning<br>Snack on Fruits</div>
+<div class="step">🍽️ Lunch<br>Healthy Balanced Meal</div>
+<div class="step">☕ Afternoon<br>Green Tea & Light Snack</div>
+<div class="step">🚶 Evening<br>Walk & Relaxation</div>
+<div class="step">🌙 Night<br>Light Dinner & Hydration</div>
+<div class="step">🛌 Night<br>Meditation & Proper Sleep</div>
+</div>
+</div>
+</section>
+
+<footer id="contact">
+<div class="footer-wrapper">
+
+<div class="footer">
+<h3>GutCare</h3>
+<p>Natural probiotics for a healthier lifestyle.</p>
+
+<div class="email-form">
+<input type="email" id="userEmail" placeholder="Enter your email">
+<button id="subscribeBtn">Subscribe</button>
+</div>
+<p id="emailMessage"></p>
+</div>
+
+<div class="footer">
+<h3>Quick Links</h3>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#benefits">Benefits</a>
+<a href="#plan">Daily Plan</a>
+<a href="#contact">Contact</a>
+</div>
+
+<div class="footer">
+<h3>Contact</h3>
+<p>📍 Chennai, India</p>
+<p>📞 +91 98765 43210</p>
+<p>✉️ support@naturegutcare.com</p>
+</div>
+
+<div class="footer">
+<h3>Follow Us</h3>
+<a href="#">Facebook</a>
+<a href="#">Instagram</a>
+<a href="#">YouTube</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 GutCare. All Rights Reserved.
+</div>
+</footer>
+
+<script>
+document.getElementById("subscribeBtn").addEventListener("click", function(e){
+e.preventDefault();
+
+const email = document.getElementById("userEmail").value;
+const msg = document.getElementById("emailMessage");
+
+if(email === ""){
+  msg.style.color = "red";
+  msg.innerText = "Please enter your email.";
+  return;
+}
+
+emailjs.send("service_zrxtptd","template_1u4r6fs",{
+  user_email: email
+})
+.then(function(){
+  msg.style.color = "lightgreen";
+  msg.innerText = "Thank you! Subscription successful ✅";
+  document.getElementById("userEmail").value = "";
+}, function(){
+  msg.style.color = "red";
+  msg.innerText = "Something went wrong. Try again.";
+});
+});
+</script>
+
+</body>
+</html>
